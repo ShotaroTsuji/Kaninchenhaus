@@ -53,6 +53,8 @@ class ConvertToiTerm2:
             "Ansi 15 Color": rgb_to_iterm2_rgb(self.palette.truecolor_rgb("bright-white")),
             "Background Color": rgb_to_iterm2_rgb(self.palette.background_color_rgb()),
             "Foreground Color": rgb_to_iterm2_rgb(self.palette.truecolor_rgb("dim-white")),
+            "Selection Color": rgb_to_iterm2_rgb(self.palette.truecolor_rgb("dim-white")),
+            "Selected Text Color": rgb_to_iterm2_rgb(self.palette.background_color_rgb()),
             "Cursor Color": rgb_to_iterm2_rgb(self.palette.truecolor_rgb("dim-white")),
             "Cursor Text Color": rgb_to_iterm2_rgb(self.palette.truecolor_rgb("bright-white")),
         }
