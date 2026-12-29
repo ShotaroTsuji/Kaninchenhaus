@@ -1,0 +1,7 @@
+[Scheme]
+Name=KaninchenhausLight
+ColorForeground=#484b5a
+ColorBackground=#ffffff
+ColorCursor=#484b5a
+ColorCursorUseDefault=FALSE
+ColorPalette=#000000;#ae4a4e;#438b82;#ca6026;#245b97;#534482;#407f96;#484b5a;#7f7b75;#ef8585;#5fc198;#bea206;#548ad2;#7e64b0;#5abbda;#ffffff
