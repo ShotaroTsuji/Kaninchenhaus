@@ -123,7 +123,7 @@ if __name__ == "__main__":
         default=DEFAULT_PALETTE,
         help="Top-level palette name in db.json. Separate multiple names with commas.",
     )
-    parser.add_argument("command", choices=["run", "render", "iterm-colors"])
+    parser.add_argument("command", choices=["run", "render", "iterm-colors", "xfce4-colors"])
     args = parser.parse_args()
 
     palette_names = palette_names_from_arg(args.palette)
@@ -136,5 +136,9 @@ if __name__ == "__main__":
         if len(palette_names) != 1:
             raise ValueError("iterm-colors supports exactly one palette")
         iterm_colors(palette_names[0])
+    elif args.command == "xfce4-colors":
+        if len(palette_names) != 1:
+            raise ValueError("xfce4-colors supports exactly one palette")
+        print(palette_converter.ConvertToXfce4(Palette(palette_names[0])).generate())
     else:
         raise ValueError()

@@ -27,6 +27,28 @@ def rgb_to_iterm2_rgb(rgb: list[int]) -> dict[str, float | str]:
     }
 
 
+class ConvertToXfce4:
+    def __init__(self, palette: Palette):
+        self.palette = palette
+
+    def generate(self) -> str:
+        def color(name: str) -> str:
+            return "#" + bytes(self.palette.truecolor_rgb(name)).hex()
+
+        # Xfce Terminal expects the eight normal ANSI colors followed by the bright ones.
+        names = ("black", "red", "green", "yellow", "blue", "magenta", "cyan", "white")
+        colors = [color(f"{level}-{name}") for level in ("dim", "bright") for name in names]
+        return "\n".join([
+            "[Scheme]",
+            f"Name={self.palette.name}",
+            f"ColorForeground={color('dim-white')}",
+            f"ColorBackground={color('background-color')}",
+            f"ColorCursor={color('dim-white')}",
+            "ColorCursorUseDefault=FALSE",
+            f"ColorPalette={';'.join(colors)}",
+        ])
+
+
 class ConvertToiTerm2:
     palette: Palette
 
